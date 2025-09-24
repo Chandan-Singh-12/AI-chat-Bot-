@@ -1,0 +1,36 @@
+<div>
+    <h1 class="text-5xl text-center mb-8 font-semibold text-gray-500">Cricket Bot</h1>
+    <div class="chat-input relative flex gap-4">
+
+        <textarea 
+        [(ngModel)]="inputTextPrompt"
+        id="message" 
+        rows="4"
+            class="block py-5  px-10 w-full h-auto text-lg text-gray-900 bg-gray-100 rounded-full border-none border-gray-300 focus:ring-0 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-none"
+            placeholder="whats in your mind about cricket">
+        </textarea>
+       <div class="absolute bottom-10 right-10">
+         <button (click)="askButtonClicked()"
+            class="my-4 w-32 px-4 py-3 bg-gray-600 hover:bg-gray-500 text-white rounded-3xl">Ask</button>
+
+
+       </div>
+    </div>
+
+    <div class="  message-container">
+
+        <div class="loading flex justify-center mt-10" *ngIf="loadingChat">
+            
+
+<div class="flex items-center justify-center w-56 h-20 border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-800 dark:border-gray-700">
+    <div class="px-3 py-1 text-xs font-medium leading-none text-center text-blue-800 bg-blue-200 rounded-full animate-pulse dark:bg-blue-900 dark:text-blue-200">loading...</div>
+</div>
+
+        </div>
+        <div class=" my-5 flex  " *ngFor="let m of messagesArray.reverse()" [ngClass]="{'justify-end':m.own}">
+            <p class=" p-3 bg-gray-500 w-fit rounded-3xl max-w-lg">{{m.content}}</p>
+        </div>
+    </div>
+
+
+</div>
